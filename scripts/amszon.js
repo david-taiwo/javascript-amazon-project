@@ -1,4 +1,5 @@
 // const { data } = require("react-router-dom");
+import { cart } from "../data/cart.js";
 
 let productsHTMl = "";
 
