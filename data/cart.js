@@ -41,7 +41,7 @@ export function addToCart(productId) {
   saveToStorage();
 }
 
-export const removeFromCart = (productId) => {
+export function removeFromCart(productId) {
   const newCart = [];
   cart.forEach((cartItem) => {
     if (cartItem.productId !== productId) {
@@ -50,7 +50,7 @@ export const removeFromCart = (productId) => {
   });
   cart = newCart;
   saveToStorage();
-};
+}
 
 export function updateDeliveryOption(productId, deliveryOptionId) {
   let matchingItem;
