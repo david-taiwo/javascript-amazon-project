@@ -6,6 +6,7 @@ import {
   deliveryOptions,
   getDeliveryOption,
 } from "../../data/deliveryOptions.js";
+import { renderPaymentSummary } from "./paymentSummary.js";
 
 const today = dayjs();
 const deliveryDate = today.add(7, "days");
@@ -106,6 +107,8 @@ export function renderOrderSummer() {
         `.js-cart-item-container-${productId}`,
       );
       container.remove();
+
+      renderPaymentSummary();
     });
   });
 
@@ -114,6 +117,7 @@ export function renderOrderSummer() {
       const { productId, deliveryOptionId } = element.dataset;
       updateDeliveryOption(productId, deliveryOptionId);
       renderOrderSummer();
+      renderPaymentSummary();
     });
   });
 }
